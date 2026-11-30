@@ -11,6 +11,7 @@ const db = require('./database')
 const mw = require('./middleware')
 const auth = require('./auth')
 const wallet = require('./wallet')
+const payments = require('./payments')
 const market = require('./market')
 const admin = require('./admin')
 const exchange = require('./exchange')
@@ -419,6 +420,9 @@ app.post('/wallet/deposit/mpesa',
 )
 
 app.post('/wallet/mpesa/callback', wallet.mpesaCallback)
+
+// PalPluss webhook + admin provider switch (GET/PUT /admin/payments/provider)
+payments.registerRoutes(app, { mw })
 
 app.post('/wallet/withdraw/mpesa', 
   mw.authenticate, 
