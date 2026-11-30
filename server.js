@@ -22,12 +22,28 @@ const houseEdge = require('./houseEdge')
 const app = express()
 const httpServer = http.createServer(app)
 
+// Behind a reverse proxy (Render, nginx...) every request arrives from the
+// proxy's IP, so without this the rate limiter counts ALL users as one client
+// and logs ERR_ERL_UNEXPECTED_X_FORWARDED_FOR. Set TRUST_PROXY=1 (number of
+// proxy hops in front of the app). Left unset it does nothing, which is
+// correct when there is no proxy.
+if (process.env.TRUST_PROXY) {
+  const v = process.env.TRUST_PROXY
+  app.set('trust proxy', /^\d+$/.test(v) ? parseInt(v, 10) : v === 'true' ? true : v === 'false' ? false : v)
+}
+
 // ── Global middleware ──────────────────────────────────────────────
 
 app.use(mw.securityHeaders())
 app.use(cors(mw.corsOptions))
 app.use(express.json({ limit: '10kb' }))
-app.use(morgan('combined'))
+// Same as morgan's "combined" format, but with secrets in the query string
+// (?token=<JWT> from the login redirect, ?s=<webhook secret>) redacted so they
+// never end up in the logs.
+morgan.token('safe-url', (req) =>
+  String(req.originalUrl || req.url).replace(/([?&](?:token|s|ticket)=)[^&\s]*/g, '$1[redacted]')
+)
+app.use(morgan(':remote-addr - :remote-user [:date[clf]] ":method :safe-url HTTP/:http-version" :status :res[content-length] ":referrer" ":user-agent"'))
 app.use(mw.apiLimiter)
 
 houseEdge.registerPageGate(app)
