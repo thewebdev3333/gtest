@@ -226,10 +226,10 @@ function Landing() {
                   Get started <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
-              <Link to="/demo">
-                <Button size="lg" variant="outline">Try demo</Button>
-              </Link>
             </div>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Free to join — switch between demo and real trading anytime in the app.
+            </p>
             <div className="mt-10 grid max-w-md grid-cols-3 gap-6 text-sm">
               <Stat n="$4.2B+" l="Volume traded" />
               <Stat n="1.8M+" l="Active users" />
@@ -252,8 +252,8 @@ function Landing() {
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Popular markets</h2>
             <p className="mt-2 text-muted-foreground">Real-time, 24/7 — no overnight gaps.</p>
           </div>
-          <Link to="/demo" className="text-sm text-primary hover:underline">
-            Explore all markets →
+          <Link to="/signup" className="text-sm text-primary hover:underline">
+            Sign up to explore all markets →
           </Link>
         </div>
         <div className="overflow-hidden rounded-2xl border border-border bg-card">
@@ -275,7 +275,7 @@ function Landing() {
                     {m.chg >= 0 ? "+" : ""}{m.chg.toFixed(2)}%
                   </td>
                   <td className="hidden px-4 py-3 text-right md:table-cell">
-                    <Link to="/demo">
+                    <Link to="/signup">
                       <Button size="sm" variant="outline">Trade</Button>
                     </Link>
                   </td>
@@ -343,15 +343,13 @@ function Landing() {
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
             Open an account for free and explore the markets with a $10,000 demo balance.
+            Switch between demo and real trading anytime in the app.
           </p>
           <div className="mt-8 flex justify-center gap-3">
             <Link to="/signup">
               <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
                 Create account
               </Button>
-            </Link>
-            <Link to="/demo">
-              <Button size="lg" variant="outline">Try demo</Button>
             </Link>
           </div>
         </div>
